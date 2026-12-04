@@ -1,5 +1,5 @@
 from topology import connect, disconnect
-from routing import find_shortest_path, find_path_dfs
+from routing import find_shortest_path, find_path_dfs, find_lowest_latency_path
 from simulation import simulate
 import pytest
 
@@ -135,6 +135,42 @@ def test_dfs_backtracking():
     }
 
     assert find_path_dfs(network, "A", "E") == ["A", "C", "E"]
+
+
+def test_lowest_latency_path():
+    """测试 Dijkstra 最小总时延选路（正常可达、松弛覆盖、0 权边、不可达、起终点相同、节点不存在）"""
+    graph = {
+        "A": {"B": 10, "C": 1},
+        "B": {"A": 10, "D": 10},
+        "C": {"A": 1, "E": 1},
+        "D": {"B": 10, "E": 1},
+        "E": {"C": 1, "D": 1},
+        "F": {},
+    }
+
+    assert find_lowest_latency_path(graph, "A", "D") == (["A", "C", "E", "D"], 3)
+    assert find_lowest_latency_path(graph, "A", "F") is None
+    assert find_lowest_latency_path(graph, "A", "A") == (["A"], 0)
+    assert find_lowest_latency_path(graph, "F", "F") == (["F"], 0)
+    assert find_lowest_latency_path(graph, "A", "Z") is None
+    assert find_lowest_latency_path(graph, "Z", "Z") is None
+
+    relax_graph = {
+        "A": {"B": 2, "C": 3},
+        "B": {"A": 2, "D": 10},
+        "C": {"A": 3, "D": 1},
+        "D": {"B": 10, "C": 1},
+    }
+    assert find_lowest_latency_path(relax_graph, "A", "D") == (["A", "C", "D"], 4)
+
+    zero_graph = {
+        "A": {"B": 10, "C": 1},
+        "B": {"A": 10, "D": 10},
+        "C": {"A": 1, "E": 0},
+        "D": {"B": 10, "E": 1},
+        "E": {"C": 0, "D": 1},
+    }
+    assert find_lowest_latency_path(zero_graph, "A", "D") == (["A", "C", "E", "D"], 2)
 
 
 # # 测试断开某条链路后，能否找到替代路径。

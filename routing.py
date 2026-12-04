@@ -1,3 +1,6 @@
+import heapq
+
+
 def find_shortest_path(network, start, end):
     if start == end:
         return [start]
@@ -71,3 +74,40 @@ def find_path_dfs(network, start, end):
         return None
 
     return path
+
+
+def find_lowest_latency_path(graph, start, end):
+    """在带权图 graph 中查找从 start 到 end 的总时延最小路径。"""
+    if start not in graph or end not in graph:
+        return None
+    dist = {}
+    parent = {}
+    path = []
+
+    queue = []
+
+    dist[start] = 0
+    heapq.heappush(queue, (0, start))
+    while queue:
+        current_cost, current_node = heapq.heappop(queue)
+        if dist[current_node] < current_cost:
+            continue
+
+        if current_node == end:
+            while current_node in parent:
+                path.append(current_node)
+                current_node = parent[current_node]
+
+            path.append(start)
+            path.reverse()
+
+            return (path, current_cost)
+
+        if current_node in graph:
+            for neighbor, weight in graph[current_node].items():
+                new_cost = weight + current_cost
+                if neighbor not in dist or new_cost < dist[neighbor]:
+                    dist[neighbor] = new_cost
+                    parent[neighbor] = current_node
+                    heapq.heappush(queue, (new_cost, neighbor))
+    return None
