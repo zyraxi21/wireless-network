@@ -22,8 +22,8 @@
 |---|---|---|---|---|
 | 1 | JSON 数据处理 | 拓扑存文件、读回；从 API 形状数据拼拓扑 | 新增存取函数 | 已完成（13、14 过） |
 | 2 | Dijkstra + 优先队列 | 按总时延最小选路，说清与 BFS 跳数最少的区别 | `routing.py`（练习 16~18 用 C++，收尾搬回 Python） | 已完成（15~18 过，已搬回 `routing.py`） |
-| 3 | HTTP + requests | 从真实 API 拉链路数据，变成拓扑 | 新增抓取模块 + `main.py` | 进行中（准备开始） |
-| 4 | TCP / UDP + socket | 服务端/客户端互传拓扑，测往返时延 | 新增 socket 模块 | 未开始 |
+| 3 | HTTP + requests | 从真实 API 拉链路数据，变成拓扑 | 新增抓取模块 + `main.py` | 已完成（`http_demo`、19、20 过，已整合进 `fetcher.py` + `main.py`） |
+| 4 | TCP / UDP + socket | 服务端/客户端互传拓扑，测往返时延 | 新增 socket 模块 | 进行中（准备开始） |
 | 5 | WebSocket | 拓扑一变，客户端立刻收到推送 | `simulation.py` 事件广播 | 未开始 |
 | 6 | 收尾整合 | 接成能跑的小系统，补测试 | 全项目 | 未开始 |
 
@@ -60,11 +60,10 @@
 
 ## 环境
 
-统一到 `.venv`。系统 `python` 指向 conda 环境（`D:\.conda\envs\python_3.12`），没装 pytest；那 8 个测试是用 `.venv` 里的 pytest 跑的。
+统一到 conda 环境 `D:\.conda\envs\python_3.12`（系统 `python` 直接指向该环境，已安装 `pytest` 和 `requests`）。
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q
-.venv\Scripts\python.exe -m pip install requests
+python -m pytest -q
 ```
 
-VSCode 里 Ctrl+Shift+P → Python: Select Interpreter → 指到 `.venv\Scripts\python.exe`。否则阶段 3 装 requests 会装到错的环境。
+VSCode 里 Ctrl+Shift+P → Python: Select Interpreter → 指到 `D:\.conda\envs\python_3.12\python.exe`。
